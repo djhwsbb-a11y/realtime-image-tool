@@ -4,6 +4,8 @@ Type a prompt and watch the image update as you type. A tiny, zero-dependency
 Node.js app for realtime AI image generation in the browser — no build step,
 no `npm install`, no API key required to get started.
 
+![Realtime Image Tool UI](docs/screenshot.png)
+
 ## Features
 
 - **Realtime generation** — debounced requests while you type; in-flight
@@ -24,7 +26,7 @@ no `npm install`, no API key required to get started.
 Requires Node.js 18 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/realtime-image-tool.git
+git clone https://github.com/djhwsbb-a11y/realtime-image-tool.git
 cd realtime-image-tool
 npm start
 # open http://localhost:3000
