@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtime Image Tool</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Realtime Image Tool</h1>
+  <p>Type a prompt — the image updates as you type.</p>
+  <button id="theme" type="button" aria-label="Toggle theme">◐</button>
+</header>
+<main>
+  <section class="controls">
+    <label for="prompt">Prompt</label>
+    <textarea id="prompt" rows="4" placeholder="a lighthouse at dusk, waves crashing, cinematic light">a lighthouse at dusk, waves crashing, cinematic light</textarea>
+    <label for="negative">Negative prompt <span class="hint">(local providers)</span></label>
+    <input id="negative" type="text" placeholder="blurry, low quality">
+    <label for="style">Style</label>
+    <select id="style">
+      <option value="">None</option>
+      <option value=", photorealistic, 85mm lens, natural light">Photorealistic</option>
+      <option value=", anime illustration, clean line art, vibrant">Anime</option>
+      <option value=", digital painting, concept art, dramatic lighting">Digital painting</option>
+      <option value=", pixel art, 16-bit, limited palette">Pixel art</option>
+      <option value=", watercolor painting, soft washes, paper texture">Watercolor</option>
+      <option value=", minimalist flat illustration, bold shapes">Flat illustration</option>
+    </select>
+    <div class="row">
+      <label>Width <input id="width" type="range" min="256" max="1536" step="64" value="1024"><span id="widthVal">1024</span></label>
+      <label>Height <input id="height" type="range" min="256" max="1536" step="64" value="1024"><span id="heightVal">1024</span></label>
+      <label>Steps <input id="steps" type="range" min="1" max="60" step="1" value="25"><span id="stepsVal">25</span></label>
+    </div>
+    <div class="row">
+      <label>Seed <input id="seed" type="number" min="0" value="42"></label>
+      <label class="check"><input id="lockSeed" type="checkbox" checked> Lock seed</label>
+      <label class="check"><input id="realtime" type="checkbox" checked> Realtime</label>
+    </div>
+    <label for="provider">Provider</label>
+    <select id="provider">
+      <option value="">Server default</option>
+      <option value="pollinations">Pollinations (free, no key)</option>
+      <option value="a1111">AUTOMATIC1111 (local)</option>
+      <option value="comfyui">ComfyUI (local)</option>
+    </select>
+    <div class="actions">
+      <button id="generate" type="button">Generate</button>
+      <button id="randomSeed" type="button">🎲 New seed</button>
+      <a id="download" download="realtime-image.png" aria-disabled="true">Download</a>
+    </div>
+    <p id="status" role="status">Ready. Ctrl+Enter to generate.</p>
+  </section>
+  <section class="preview">
+    <div class="stage">
+      <img id="result" alt="Generated image preview">
+      <div id="spinner" hidden>Generating…</div>
+    </div>
+    <h2>History</h2>
+    <div id="history" class="history"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
